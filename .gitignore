@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# IntelliJ 개인 설정
+.idea/
+
+# 내 컴퓨터 환경 값
+.env
+
+# 개인 도구 설정
+.claude/
+
+# 비밀 값 (이중 안전장치)
+secret.properties

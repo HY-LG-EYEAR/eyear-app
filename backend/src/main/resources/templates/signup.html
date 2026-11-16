@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EYEAR 회원가입</title>
+    <style>
+        body { margin:0; background:#f3f4f6; font-family:-apple-system, sans-serif; padding:40px 24px; }
+        h1 { color:#357570; margin:0 0 8px; font-size:36px; }
+        .sub { color:#6b7280; margin:0 0 32px; }
+        .card { background:#fff; border-radius:20px; padding:24px; }
+        label { color:#4b5563; font-weight:600; }
+        input { width:100%; box-sizing:border-box; padding:16px; margin:8px 0 20px;
+            border:1px solid #ddd; border-radius:14px; font-size:16px; }
+        button { width:100%; padding:18px; background:#357570; color:#fff; border:0;
+            border-radius:14px; font-size:17px; font-weight:700; }
+        .error { color:#dc2626; margin:0 0 16px; }
+        .link { display:block; text-align:center; margin-top:20px; color:#357570; font-weight:700; text-decoration:none; }
+    </style>
+</head>
+<body>
+<h1>EYEAR</h1>
+<p class="sub">집 안의 가전을 한곳에서 제어하세요.</p>
+
+<form class="card" method="post" action="/auth/signup">
+    <input type="hidden" name="redirect_uri" th:value="${redirectUri}">
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+    <label>이메일</label>
+    <input name="email" type="email" autocomplete="username" required>
+    <label>이름</label>
+    <input name="name" required>
+    <label>비밀번호</label>
+    <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+    <button type="submit">가입하기</button>
+</form>
+
+<a class="link" th:href="@{/auth/login(redirect_uri=${redirectUri})}">이미 계정이 있어요</a>
+</body>
+</html>
