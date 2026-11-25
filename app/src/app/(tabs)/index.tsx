@@ -73,7 +73,7 @@ export default function HomeScreen() {
   // ── + 팝업, ⋮ 팝업 항목 ──
   const addActions: SheetAction[] = [
     { label: '제품 추가', icon: 'add-circle-outline', onPress: () => router.push('/devices/new') },
-    { label: '우리 단지 연결', icon: 'business-outline', onPress: soon },
+    { label: '우리 단지 연결', icon: 'business-outline', onPress: () => router.push('/apartments') },
     { label: '방 만들기', icon: 'cube-outline', onPress: () => router.push('/homes') },
   ];
   const moreActions: SheetAction[] = [

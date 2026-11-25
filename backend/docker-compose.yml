@@ -1,15 +1,15 @@
 services:
-    db:
-      image: postgres:16
-      container_name: eyear-db
-      environment:
-        POSTGRES_DB: eyear
-        POSTGRES_USER: eyear
-        POSTGRES_PASSWORD: eyear
-      ports:
-        - "5432:5432"
-      volumes:
-        - pgdata:/var/lib/postgresql/data
+  db:
+    image: postgres:16
+    container_name: eyear-db
+    environment:
+      POSTGRES_DB: eyear
+      POSTGRES_USER: eyear
+      POSTGRES_PASSWORD: eyear
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
 
 volumes:
- pgdata:
+  pgdata:

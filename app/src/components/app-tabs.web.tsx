@@ -1,4 +1,4 @@
-import { TabList, TabSlot, Tabs, TabTrigger, type TabTriggerSlotProps } from 'expo-router/ui';
+import { TabList, Tabs, TabSlot, TabTrigger, type TabTriggerSlotProps } from 'expo-router/ui';
 import { Pressable, StyleSheet, Text, type PressableProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -8,8 +8,7 @@ import { useTheme } from '@/hooks/use-theme';
 const TABS = [
   { name: 'index', href: '/', label: '홈', icon: 'home' },
   { name: 'devices', href: '/devices', label: '디바이스', icon: 'devices' },
-  { name: 'routines', href: '/routines', label: '루틴', icon: 'routine' },
-  { name: 'report', href: '/report', label: '리포트', icon: 'chart' },
+  { name: 'care', href: '/care', label: '케어', icon: 'chart-line' },
   { name: 'menu', href: '/menu', label: '메뉴', icon: 'menu' },
 ] as const;
 

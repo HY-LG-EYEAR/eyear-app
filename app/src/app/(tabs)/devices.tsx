@@ -1,7 +1,9 @@
 import { router } from 'expo-router';
 import { Fragment, useCallback, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { DeviceGrid } from '@/components/device-card';
+import { FloorPlanBoard } from '@/components/floor-plan-board';
 import { Chip, ChipRow, Empty, Gate, IconButton, Screen, SectionTitle, TopBar } from '@/components/ui';
 import { useResource } from '@/hooks/use-resource';
 import { api } from '@/lib/api';
@@ -10,10 +12,12 @@ import { useSession } from '@/providers/session';
 
 const ALL = 'all';
 const NONE = 'none';
+const PLAN_CARD_PADDING = 16;
 
 export default function DevicesScreen() {
   const { homeId, catalog } = useSession();
   const [filter, setFilter] = useState(ALL);
+  const [planCardWidth, setPlanCardWidth] = useState(0);   // 배치도 카드의 실제 가로 크기 (화면에서 잼)
 
   const load = useCallback(async () => {
     const [devices, rooms] = await Promise.all([
@@ -37,6 +41,19 @@ export default function DevicesScreen() {
           actions={<IconButton icon="plus" label="기기 추가" onPress={() => router.push('/devices/new')} />}
         />
       }>
+      {/* 우리 집 배치도 (보기 전용, 꾹 누르면 편집 화면으로) */}
+      <View
+        style={styles.planCard}
+        onLayout={(e) => setPlanCardWidth(e.nativeEvent.layout.width)}>
+        {planCardWidth > 0 ? (
+          <FloorPlanBoard
+            width={planCardWidth - PLAN_CARD_PADDING * 2}
+            editable={false}
+            onRequestEdit={() => router.push('/floorplan')}
+          />
+        ) : null}
+      </View>
+
       <Gate data={data} error={error} onRetry={refresh}>
         {({ devices, rooms }) => {
           // 필터로 고른 공간이 삭제되었거나 다른 집으로 옮겨 가면 전체로 되돌린다.
@@ -91,3 +108,12 @@ export default function DevicesScreen() {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  planCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 24,
+    padding: PLAN_CARD_PADDING,
+    marginBottom: 16,
+  },
+});
