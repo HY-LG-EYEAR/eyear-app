@@ -12,3 +12,4 @@
 
 # 비밀 값 (이중 안전장치)
 secret.properties
+logs/

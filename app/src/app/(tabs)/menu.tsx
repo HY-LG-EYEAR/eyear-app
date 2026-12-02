@@ -23,9 +23,9 @@ export default function MenuScreen() {
       <SectionTitle>관리</SectionTitle>
       <List>
         <ListRow icon="home" title="집과 공간 관리" chevron onPress={() => router.push('/homes')} />
+        <ListRow icon="account" title="가족 관리" chevron onPress={() => router.push('/family')} />
         <ListRow icon="bell" title="알림" chevron onPress={() => router.push('/notifications')} />
       </List>
-
       <SectionTitle>지원</SectionTitle>
       <List>
         <ListRow icon="stethoscope" title="스마트 진단" chevron onPress={() => router.push('/diagnosis')} />

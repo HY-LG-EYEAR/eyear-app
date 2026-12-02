@@ -1,0 +1,280 @@
+{
+  "schema_version": "2.0",
+  "home_id": "home",
+  "world_session_id": "7f1c2a9e-4b3d-4c11-9a51-2f0e5d6b8c01",
+  "world_revision": 2,
+  "as_of": "2026-12-01T21:00:40+09:00",
+  "clock_mode": "live",
+  "rooms": [
+    {
+      "room_id": "room1",
+      "room_type": "bedroom",
+      "occupancy": {
+        "state": "EMPTY",
+        "confidence": 0.95,
+        "stable_for_s": 12,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      },
+      "audio": {
+        "context": "SILENT",
+        "confidence": 0.8,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      },
+      "light": {
+        "level": "BRIGHT",
+        "confidence": null,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      }
+    },
+    {
+      "room_id": "room2",
+      "room_type": "bedroom",
+      "occupancy": {
+        "state": "EMPTY",
+        "confidence": 0.95,
+        "stable_for_s": 12,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      },
+      "audio": {
+        "context": "SILENT",
+        "confidence": 0.8,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      },
+      "light": {
+        "level": "BRIGHT",
+        "confidence": null,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      }
+    },
+    {
+      "room_id": "living",
+      "room_type": "living",
+      "occupancy": {
+        "state": "OCCUPIED",
+        "confidence": 0.95,
+        "stable_for_s": 12,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      },
+      "audio": {
+        "context": "SILENT",
+        "confidence": 0.8,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      },
+      "light": {
+        "level": "BRIGHT",
+        "confidence": null,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      }
+    },
+    {
+      "room_id": "laundry",
+      "room_type": "laundry",
+      "occupancy": {
+        "state": "UNKNOWN",
+        "confidence": null,
+        "stable_for_s": 12,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      },
+      "audio": {
+        "context": "SILENT",
+        "confidence": 0.8,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      },
+      "light": {
+        "level": "BRIGHT",
+        "confidence": null,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      }
+    }
+  ],
+  "people": [
+    {
+      "person_id": "MEMBER_1",
+      "profile_id": null,
+      "room_id": "living",
+      "identity": "MEMBER_1",
+      "identity_confidence": 0.92,
+      "identity_source": "FACE",
+      "posture": "SITTING",
+      "posture_confidence": 0.85,
+      "motion": "STILL",
+      "track_refs": [
+        {
+          "node_id": "node_living",
+          "track_id": 1
+        }
+      ],
+      "activity": {
+        "label": "other",
+        "confidence": 0.8,
+        "confirmed": true,
+        "stable_for_s": 30,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      },
+      "position": {
+        "frame": "room_local",
+        "x": 0.6,
+        "y": 2.4,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      },
+      "evidence": {
+        "observed_at": "2026-12-01T21:00:40+09:00",
+        "source": "node",
+        "node_ids": [
+          "node_room1"
+        ],
+        "freshness": "current"
+      }
+    },
+    {
+      "person_id": "anon_node_living_e0_t2",
+      "profile_id": null,
+      "room_id": "living",
+      "identity": "UNKNOWN",
+      "identity_confidence": null,
+      "identity_source": "UNKNOWN",
+      "posture": "SITTING",
+      "posture_confidence": 0.85,
+      "motion": "STILL",
+      "track_refs": [
+        {
+          "node_id": "node_living",
+          "track_id": 1
+        }
+      ],
+      "activity": {
+        "label": "other",
+        "confidence": 0.8,
+        "confirmed": true,
+        "stable_for_s": 30,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      },
+      "position": {
+        "frame": "room_local",
+        "x": 0.6,
+        "y": 4.9,
+        "evidence": {
+          "observed_at": "2026-12-01T21:00:40+09:00",
+          "source": "node",
+          "node_ids": [
+            "node_room1"
+          ],
+          "freshness": "current"
+        }
+      },
+      "evidence": {
+        "observed_at": "2026-12-01T21:00:40+09:00",
+        "source": "node",
+        "node_ids": [
+          "node_room1"
+        ],
+        "freshness": "current"
+      }
+    }
+  ]
+}

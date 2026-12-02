@@ -14,7 +14,7 @@ import { ToastProvider } from '@/providers/toast';
 SplashScreen.preventAutoHideAsync();
 
 function Navigator() {
-  const { status, bootError, retry } = useSession();
+  const { status, bootError, retry, needsOnboarding } = useSession();
   const theme = useTheme();
 
   useEffect(() => {
@@ -36,16 +36,22 @@ function Navigator() {
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.background } }}>
       <Stack.Protected guard={signedIn} redirectTo="/login">
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="devices/new" />
-        <Stack.Screen name="devices/[id]" />
-        <Stack.Screen name="routines/new" />
-        <Stack.Screen name="routines/[id]" />
-        <Stack.Screen name="diagnosis/index" />
-        <Stack.Screen name="diagnosis/[id]" />
-        <Stack.Screen name="notifications" />
-        <Stack.Screen name="homes" />
-        <Stack.Screen name="support" />
+        {/* 가족이 아직 없으면(처음 가입) 처음 설정 화면부터 */}
+        <Stack.Protected guard={!needsOnboarding} redirectTo="/onboarding">
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="devices/new" />
+          <Stack.Screen name="devices/[id]" />
+          <Stack.Screen name="routines/new" />
+          <Stack.Screen name="routines/[id]" />
+          <Stack.Screen name="diagnosis/index" />
+          <Stack.Screen name="diagnosis/[id]" />
+          <Stack.Screen name="notifications" />
+          <Stack.Screen name="homes" />
+          <Stack.Screen name="support" />
+        </Stack.Protected>
+        <Stack.Protected guard={needsOnboarding} redirectTo="/">
+          <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
+        </Stack.Protected>
       </Stack.Protected>
       <Stack.Protected guard={!signedIn} redirectTo="/">
         <Stack.Screen name="login" />

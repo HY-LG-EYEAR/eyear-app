@@ -24,6 +24,9 @@ type SessionValue = {
   homeId: number | null;
   currentHome: Home | null;
   catalog: DeviceType[];
+  /** 가족이 한 명도 없으면 true → 처음 설정 화면을 보여 준다 */
+  needsOnboarding: boolean;
+  finishOnboarding: () => void;
   typeOf: (type: string) => DeviceType | undefined;
   signIn: (email: string, password: string) => Promise<void>;
   signInWithCode: (code: string) => Promise<void>;
@@ -42,6 +45,17 @@ export function useSession() {
   return value;
 }
 
+/** 이 집에 가족이 한 명도 없으면 처음 설정이 필요하다. 확인이 안 되면 홈으로 보낸다 */
+async function checkOnboarding(homeId: number | null) {
+  if (!homeId) return false;
+  try {
+    const family = await api<{ id: number }[]>(`/homes/${homeId}/family`);
+    return family.length === 0;
+  } catch {
+    return false;
+  }
+}
+
 export function SessionProvider({ children }: PropsWithChildren) {
   const [status, setStatus] = useState<Status>('loading');
   const [bootError, setBootError] = useState<string | null>(null);
@@ -49,11 +63,13 @@ export function SessionProvider({ children }: PropsWithChildren) {
   const [homes, setHomes] = useState<Home[]>([]);
   const [homeId, setHomeId] = useState<number | null>(null);
   const [catalog, setCatalog] = useState<DeviceType[]>([]);
+  const [needsOnboarding, setNeedsOnboarding] = useState(false);
 
   const clear = useCallback(() => {
     setUser(null);
     setHomes([]);
     setHomeId(null);
+    setNeedsOnboarding(false);
     setStatus('signedOut');
   }, []);
 
@@ -64,10 +80,13 @@ export function SessionProvider({ children }: PropsWithChildren) {
       api<DeviceType[]>('/device-types'),
       storage.read(HOME_KEY),
     ]);
+    const selected = homeList.some((h) => h.id === Number(saved)) ? Number(saved) : (homeList[0]?.id ?? null);
+    const onboarding = await checkOnboarding(selected);
     setUser(me);
     setCatalog(types);
     setHomes(homeList);
-    setHomeId(homeList.some((h) => h.id === Number(saved)) ? Number(saved) : (homeList[0]?.id ?? null));
+    setHomeId(selected);
+    setNeedsOnboarding(onboarding);
     setStatus('signedIn');
   }, []);
 
@@ -113,6 +132,8 @@ export function SessionProvider({ children }: PropsWithChildren) {
       homeId,
       currentHome: homes.find((h) => h.id === homeId) ?? null,
       catalog,
+      needsOnboarding,
+      finishOnboarding: () => setNeedsOnboarding(false),
       typeOf: (type) => catalog.find((t) => t.type === type),
       signIn: (email, password) => authenticate('/auth/login', { email, password }),
       signInWithCode: (code) => authenticate('/auth/token', { code }),
@@ -144,7 +165,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
         }
       },
     }),
-    [status, bootError, user, homes, homeId, catalog, authenticate, boot, clear],
+    [status, bootError, user, homes, homeId, catalog, needsOnboarding, authenticate, boot, clear],
   );
 
   return <SessionContext value={value}>{children}</SessionContext>;

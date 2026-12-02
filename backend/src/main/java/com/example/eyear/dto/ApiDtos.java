@@ -82,6 +82,19 @@ public final class ApiDtos {
     public record RoutineRunResult(int succeeded, List<String> failures) {
     }
 
+    // 가족
+    /** 가족 추가·수정. preferredTempC는 18~30, 비워도 됨 */
+    public record FamilyMemberRequest(String displayName, Double preferredTempC) {
+    }
+
+    /** Node에 등록을 마친 뒤 앱이 알려주는 값. 보낸 것만 바뀐다 */
+    public record EnrollmentRequest(Boolean faceEnrolled, Boolean voiceEnrolled) {
+    }
+
+    public record FamilyMemberDto(Long id, String identity, String displayName, Double preferredTempC,
+                                  boolean faceEnrolled, boolean voiceEnrolled) {
+    }
+
     // 알림
     public record NotificationDto(Long id, String title, String body, Long deviceId, boolean read, Instant createdAt) {
     }

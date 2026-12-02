@@ -71,7 +71,7 @@ public class AuthPageController {
 
     private void checkRedirect(String uri) {
         // 우리 앱(eyear://) 또는 개발 중 Expo Go(exp://)로만 돌려보냄
-        if (uri == null || !(uri.startsWith("eyear://") || uri.startsWith("exp://"))) {
+        if (uri == null || !(uri.startsWith("eyear://") || uri.startsWith("exp://")|| uri.startsWith("exps://"))) {
             throw ApiException.badRequest("허용되지 않은 redirect_uri 입니다.");
         }
     }

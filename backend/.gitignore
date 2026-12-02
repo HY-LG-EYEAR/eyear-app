@@ -41,3 +41,5 @@ out/
 ### Secrets ###
 src/main/resources/secret.properties
 
+logs/
+

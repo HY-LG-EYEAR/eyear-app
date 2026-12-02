@@ -147,7 +147,7 @@ public class SocialLoginController {
     }
 
     private void checkAppRedirect(String uri) {
-        if (uri == null || !(uri.startsWith("eyear://") || uri.startsWith("exp://"))) {
+        if (uri == null || !(uri.startsWith("eyear://") || uri.startsWith("exp://")|| uri.startsWith("exps://"))) {
             throw new IllegalArgumentException("허용되지 않은 redirect_uri 입니다.");
         }
     }

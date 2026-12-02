@@ -85,4 +85,12 @@ public final class Repositories {
 
     public interface AuthCodeRepository extends JpaRepository<AuthCode, String> {}
 
+    public interface FamilyMemberRepository extends JpaRepository<FamilyMember, Long> {
+        List<FamilyMember> findByHomeIdOrderByMemberNoAsc(Long homeId);
+
+        Optional<FamilyMember> findByIdAndHomeId(Long id, Long homeId);
+
+        Optional<FamilyMember> findTopByHomeIdOrderByMemberNoDesc(Long homeId);
+    }
+
 }

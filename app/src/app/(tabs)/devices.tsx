@@ -3,10 +3,13 @@ import { Fragment, useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { DeviceGrid } from '@/components/device-card';
+import { FamilyPresenceList } from '@/components/family-presence-list';
 import { FloorPlanBoard } from '@/components/floor-plan-board';
+import { PresenceOverlay } from '@/components/presence-overlay';
 import { Chip, ChipRow, Empty, Gate, IconButton, Screen, SectionTitle, TopBar } from '@/components/ui';
 import { useResource } from '@/hooks/use-resource';
 import { api } from '@/lib/api';
+import { usePresence } from '@/lib/presence';
 import type { Device, Room } from '@/lib/types';
 import { useSession } from '@/providers/session';
 
@@ -18,6 +21,7 @@ export default function DevicesScreen() {
   const { homeId, catalog } = useSession();
   const [filter, setFilter] = useState(ALL);
   const [planCardWidth, setPlanCardWidth] = useState(0);   // 배치도 카드의 실제 가로 크기 (화면에서 잼)
+  const presence = usePresence(homeId);                      // 2초마다 "지금 누가 어디"
 
   const load = useCallback(async () => {
     const [devices, rooms] = await Promise.all([
@@ -46,13 +50,20 @@ export default function DevicesScreen() {
         style={styles.planCard}
         onLayout={(e) => setPlanCardWidth(e.nativeEvent.layout.width)}>
         {planCardWidth > 0 ? (
-          <FloorPlanBoard
-            width={planCardWidth - PLAN_CARD_PADDING * 2}
-            editable={false}
-            onRequestEdit={() => router.push('/floorplan')}
-          />
+          <View>
+            <FloorPlanBoard
+              width={planCardWidth - PLAN_CARD_PADDING * 2}
+              editable={false}
+              onRequestEdit={() => router.push('/floorplan')}
+            />
+            {/* 배치도 위에 사람 겹쳐 그리기 (터치는 배치도로 그대로 감) */}
+            <PresenceOverlay width={planCardWidth - PLAN_CARD_PADDING * 2} presence={presence.data} />
+          </View>
         ) : null}
       </View>
+
+      {/* 가족마다 지금 어디 있는지 */}
+      <FamilyPresenceList presence={presence.data} error={presence.error} />
 
       <Gate data={data} error={error} onRetry={refresh}>
         {({ devices, rooms }) => {
