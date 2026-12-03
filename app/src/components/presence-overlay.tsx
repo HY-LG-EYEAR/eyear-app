@@ -5,7 +5,7 @@ import { isRoomId, POSTURE_LABEL, ROOM_CELLS, roomPosToCell } from '@/constants/
 import type { Presence } from '@/lib/presence';
 
 /** 가족마다 다른 색 (memberId 순서대로) */
-export const MEMBER_COLORS = ['#A50034', '#E8794F', '#14B8A6', '#D946EF', '#F59E0B', '#0EA5E9'];
+export const MEMBER_COLORS = ['#4F5FE8', '#E8794F', '#14B8A6', '#D946EF', '#F59E0B', '#0EA5E9'];
 export const memberColor = (memberId: number) => MEMBER_COLORS[(memberId - 1) % MEMBER_COLORS.length];
 
 const DOT = 28;
@@ -56,7 +56,7 @@ export function PresenceOverlay({ width, presence }: { width: number; presence: 
                 top: a.top,
                 width: cells.cols * cellW,
                 height: cells.rows * cellH,
-                backgroundColor: r.occupancy === 'OCCUPIED' ? 'rgba(165,0,52,0.08)' : 'rgba(107,114,128,0.12)',
+                backgroundColor: r.occupancy === 'OCCUPIED' ? 'rgba(79,95,232,0.10)' : 'rgba(107,114,128,0.12)',
               },
             ]}
           />
