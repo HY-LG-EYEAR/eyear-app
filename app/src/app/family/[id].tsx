@@ -52,9 +52,12 @@ export default function FamilyMemberScreen() {
   const [temp, setTemp] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
 
-  // 불러오면 입력칸에 채우기
+  // 처음 불러왔을 때 한 번만 입력칸에 채우기
+  // (다시 불러올 때마다 채우면 쓰고 있던 이름이 서버 값으로 덮어써짐)
+  const filled = useRef(false);
   useEffect(() => {
-    if (member) {
+    if (member && !filled.current) {
+      filled.current = true;
       setName(member.displayName);
       setTemp(member.preferredTempC);
     }
@@ -65,10 +68,13 @@ export default function FamilyMemberScreen() {
   async function save() {
     setSaving(true);
     try {
-      await api<FamilyMember>(`/homes/${homeId}/family/${memberId}`, {
+      const saved = await api<FamilyMember>(`/homes/${homeId}/family/${memberId}`, {
         method: 'PUT',
         body: { displayName: name.trim(), preferredTempC: temp },
       });
+      // 저장된 값으로 입력칸 맞추기
+      setName(saved.displayName);
+      setTemp(saved.preferredTempC);
       toast('저장했어요.');
       await refresh();
     } catch (e) {

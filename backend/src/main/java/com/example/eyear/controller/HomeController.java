@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -38,6 +39,13 @@ public class HomeController {
     @ResponseStatus(HttpStatus.CREATED)
     public HomeDto createHome(@RequestAttribute(AuthInterceptor.USER_ID) Long userId, @RequestBody NameRequest req) {
         return homeService.create(userId, req.name());
+    }
+
+    /** 집 이름 바꾸기: { "name": "새 이름" } */
+    @PutMapping("/homes/{homeId}")
+    public HomeDto renameHome(@RequestAttribute(AuthInterceptor.USER_ID) Long userId, @PathVariable Long homeId,
+                              @RequestBody NameRequest req) {
+        return homeService.rename(userId, homeId, req.name());
     }
 
     @GetMapping("/homes/{homeId}/rooms")

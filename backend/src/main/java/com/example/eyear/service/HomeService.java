@@ -42,6 +42,15 @@ public class HomeService {
         return new HomeDto(home.getId(), home.getName());
     }
 
+    /** 내 집이 아니면 404. 이름 검사는 집 만들기와 같다 */
+    @Transactional
+    public HomeDto rename(Long userId, Long homeId, String rawName) {
+        String name = Validation.requireName(rawName, "집 이름");
+        Home home = requireHome(userId, homeId);
+        home.rename(name);
+        return new HomeDto(home.getId(), home.getName());
+    }
+
     @Transactional(readOnly = true)
     public List<RoomDto> rooms(Long userId, Long homeId) {
         requireHome(userId, homeId);

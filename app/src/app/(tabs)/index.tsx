@@ -1,8 +1,20 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { useCallback, useState } from 'react';
-import { Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DeviceGrid } from '@/components/device-card';
@@ -36,7 +48,7 @@ type HomeData = {
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const toast = useToast();
-  const { homeId, homes, currentHome, selectHome } = useSession();
+  const { homeId, homes, currentHome, selectHome, reloadHomes } = useSession();
   const [sheet, setSheet] = useState<'home' | 'add' | 'more' | null>(null);
   const [runningId, setRunningId] = useState<number | null>(null);
   const soon = () => toast('준비 중인 기능이에요.');
@@ -68,6 +80,14 @@ export default function HomeScreen() {
     }
     await refresh();
     setRunningId(null);
+  }
+
+  // ── 집 이름 바꾸기 ──
+  async function renameHome(name: string) {
+    if (!homeId) return;
+    await api(`/homes/${homeId}`, { method: 'PUT', body: { name } });
+    await reloadHomes();
+    toast('집 이름을 바꿨어요.');
   }
 
   // ── + 팝업, ⋮ 팝업 항목 ──
@@ -237,6 +257,7 @@ export default function HomeScreen() {
           selectHome(id);
           setSheet(null);
         }}
+        onRename={renameHome}
       />
       <ActionSheet visible={sheet === 'add'} onClose={() => setSheet(null)} actions={addActions} />
       <ActionSheet visible={sheet === 'more'} onClose={() => setSheet(null)} actions={moreActions} />
@@ -286,38 +307,120 @@ type HomePickerProps = {
   homes: { id: number; name: string }[];
   selectedId: number | null;
   onSelect: (id: number) => void;
+  /** 선택된 집 이름 바꾸기. 실패하면 에러를 던진다 */
+  onRename: (name: string) => Promise<void>;
 };
 
-/** 집 선택 팝업 (기존 기능 그대로, 디자인만 변경) */
-function HomePicker({ open, onClose, homes, selectedId, onSelect }: HomePickerProps) {
+/** 집 선택 팝업 + 집 이름 바꾸기 (같은 팝업 안에서 화면만 바꿈: 아이폰은 팝업 두 개를 겹쳐 띄우지 못함) */
+function HomePicker({ open, onClose, homes, selectedId, onSelect, onRename }: HomePickerProps) {
   const insets = useSafeAreaInsets();
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const current = homes.find((h) => h.id === selectedId);
+
+  // 팝업이 닫히면 이름 바꾸기 화면도 처음 상태로
+  useEffect(() => {
+    if (!open) {
+      setEditing(false);
+      setError(null);
+    }
+  }, [open]);
+
+  function startEdit() {
+    setDraft(current?.name ?? '');
+    setError(null);
+    setEditing(true);
+  }
+
+  async function save() {
+    setSaving(true);
+    setError(null);
+    try {
+      await onRename(draft.trim());
+      onClose();
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const canSave = !!draft.trim() && draft.trim() !== current?.name && !saving;
+
   return (
     <Modal visible={open} transparent animationType="fade" onRequestClose={onClose}>
-      <View style={styles.sheetRoot}>
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.sheetRoot}>
         <Pressable accessibilityLabel="닫기" onPress={onClose} style={[StyleSheet.absoluteFill, styles.backdrop]} />
         <View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]}>
-          <Text style={styles.sheetTitle}>집 선택</Text>
-          {homes.map((home) => {
-            const selected = home.id === selectedId;
-            return (
-              <Pressable key={home.id} onPress={() => onSelect(home.id)} style={styles.sheetRow}>
-                <Text style={[styles.sheetRowText, { flex: 1, color: selected ? C.accent : C.text }]}>
-                  {home.name}
-                </Text>
-                {selected ? <Ionicons name="checkmark" size={24} color={C.accent} /> : null}
+          {editing ? (
+            <>
+              <Text style={styles.sheetTitle}>집 이름 바꾸기</Text>
+              <TextInput
+                value={draft}
+                onChangeText={setDraft}
+                autoFocus
+                maxLength={20}
+                placeholder="예: 우리 집"
+                returnKeyType="done"
+                onSubmitEditing={() => canSave && save()}
+                style={styles.nameInput}
+              />
+              {error ? <Text style={styles.errorText}>{error}</Text> : null}
+              <View style={styles.editButtons}>
+                <Pressable style={[styles.sheetButton, { flex: 1 }]} onPress={() => setEditing(false)}>
+                  <Text style={styles.sheetButtonText}>취소</Text>
+                </Pressable>
+                <Pressable
+                  disabled={!canSave}
+                  style={[styles.sheetButton, styles.saveButton, { flex: 1 }, !canSave && { opacity: 0.35 }]}
+                  onPress={save}>
+                  {saving ? (
+                    <ActivityIndicator color="#FFFFFF" />
+                  ) : (
+                    <Text style={[styles.sheetButtonText, { color: '#FFFFFF' }]}>저장</Text>
+                  )}
+                </Pressable>
+              </View>
+            </>
+          ) : (
+            <>
+              <Text style={styles.sheetTitle}>집 선택</Text>
+              {homes.map((home) => {
+                const selected = home.id === selectedId;
+                return (
+                  <Pressable key={home.id} onPress={() => onSelect(home.id)} style={styles.sheetRow}>
+                    <Text style={[styles.sheetRowText, { flex: 1, color: selected ? C.accent : C.text }]}>
+                      {home.name}
+                    </Text>
+                    {selected ? (
+                      <>
+                        <Pressable
+                          hitSlop={10}
+                          accessibilityLabel="집 이름 바꾸기"
+                          onPress={startEdit}
+                          style={styles.editIcon}>
+                          <Ionicons name="pencil" size={20} color={C.muted} />
+                        </Pressable>
+                        <Ionicons name="checkmark" size={24} color={C.accent} />
+                      </>
+                    ) : null}
+                  </Pressable>
+                );
+              })}
+              <Pressable
+                style={styles.sheetButton}
+                onPress={() => {
+                  onClose();
+                  router.push('/homes');
+                }}>
+                <Text style={styles.sheetButtonText}>집과 공간 관리</Text>
               </Pressable>
-            );
-          })}
-          <Pressable
-            style={styles.sheetButton}
-            onPress={() => {
-              onClose();
-              router.push('/homes');
-            }}>
-            <Text style={styles.sheetButtonText}>집과 공간 관리</Text>
-          </Pressable>
+            </>
+          )}
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
@@ -382,4 +485,12 @@ const styles = StyleSheet.create({
   sheetRowText: { fontSize: 17, color: C.text },
   sheetButton: { marginTop: 8, backgroundColor: '#F3F4F6', borderRadius: 14, paddingVertical: 14, alignItems: 'center' },
   sheetButtonText: { fontSize: 16, fontWeight: '600', color: C.text },
+  editIcon: { padding: 6 },
+  nameInput: {
+    borderWidth: 1, borderColor: C.line, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 14,
+    fontSize: 17, color: C.text,
+  },
+  errorText: { fontSize: 14, color: '#DC2626', marginTop: 4 },
+  editButtons: { flexDirection: 'row', gap: 10 },
+  saveButton: { backgroundColor: C.accent },
 });

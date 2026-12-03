@@ -31,4 +31,9 @@ public class Home {
         this.name = name;
         this.owner = owner;
     }
+
+    /** 집 이름 바꾸기 (검사는 HomeService에서) */
+    public void rename(String name) {
+        this.name = name;
+    }
 }
