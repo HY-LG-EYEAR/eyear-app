@@ -1,4 +1,4 @@
-# EYEAR Application
+# LG EYEAR Application
 
 Mobile app and application backend for [EYEAR](https://github.com/HY-LG-EYEAR).
 
