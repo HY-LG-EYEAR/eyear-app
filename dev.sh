@@ -5,7 +5,9 @@
 #   8081에 예전 서버가 남아 있으면 알아서 끄고 새로 켭니다.
 
 cd "$(dirname "$0")"
-NGROK_URL="palatable-barracuda-cane.ngrok-free.dev"
+# ngrok 고정 도메인 (각자 계정의 것): export NGROK_URL=xxxx.ngrok-free.dev
+NGROK_URL="${NGROK_URL:?NGROK_URL 환경 변수에 ngrok 고정 도메인을 넣으세요}"
+export APP_PUBLICURL="https://$NGROK_URL"   # 소셜 로그인 콜백 주소 (application.properties의 app.public-url)
 
 stop_server() {
   local pids

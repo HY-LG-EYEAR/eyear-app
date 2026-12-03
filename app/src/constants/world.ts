@@ -1,4 +1,4 @@
-// World Model(이효창, eyear-worldmodel/sim/js/home.js) 방 크기와 우리 배치도 칸을 연결하는 파일.
+// World Model(eyear-worldmodel/sim/js/home.js) 방 크기와 우리 배치도 칸을 연결하는 파일.
 // 사람 위치는 "그 방 안에서 몇 % 지점인지"로 바꿔서 우리 배치도의 같은 방에 찍는다.
 // 그래서 반올림 차이가 있어도 항상 맞는 방 안에 찍힌다.
 

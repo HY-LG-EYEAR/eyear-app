@@ -5,7 +5,7 @@ import { useCallback, useState } from 'react';
 import { storage } from '@/lib/storage';
 
 /**
- * EYEAR 기기(노드) 등록 서버와 이야기하는 곳 (eyear-node docs/enroll_api.md 초안 0.1).
+ * EYEAR 기기(노드) 등록 서버와 이야기하는 곳 (eyear-node docs/enroll_api.md 0.1).
  * 얼굴 사진·목소리 녹음은 백엔드를 거치지 않고 같은 와이파이의 노드로 바로 보낸다.
  *
  * 사용자는 주소를 몰라도 된다:

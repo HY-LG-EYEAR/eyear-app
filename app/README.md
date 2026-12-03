@@ -1,14 +1,14 @@
 # EYEAR 모바일 앱
 
-스마트홈 가전을 등록하고 제어하는 Expo 앱입니다. LG ThinQ 앱의 구조를 참고했으며, LG와 무관한 학습용 프로젝트입니다. 모든 기기와 전력 사용량은 시뮬레이션입니다.
+한양대학교–LG전자 산학 소프트웨어공학 프로젝트 EYEAR의 모바일 앱입니다. 집·가족·가전을 등록하고, 방의 Node에 가족 얼굴·목소리를 등록하고, 누가 어느 방에 있는지 봅니다. 화면 구성은 LG ThinQ 앱을 참고했고, 모든 기기와 전력 사용량은 시뮬레이션입니다.
 
 ## 실행
 
 백엔드와 앱을 각각 실행합니다.
 
 ```bash
-# 터미널 1: 백엔드 (JDK 17 필요, 포트 8081)
-cd ../backend && ./gradlew bootRun
+# 터미널 1: DB(Docker) → 백엔드 (JDK 17 필요, 포트 8081)
+cd ../backend && docker compose up -d && ./gradlew bootRun
 
 # 터미널 2: 앱 (Metro 포트 8082)
 npm install
@@ -29,17 +29,21 @@ src/
 ├── app/                  Expo Router 라우트
 │   ├── _layout.tsx       로그인 여부에 따른 라우트 보호
 │   ├── login.tsx
-│   ├── (tabs)/           홈, 디바이스, 루틴, 리포트, 메뉴
+│   ├── (tabs)/           홈, 디바이스, 케어(에너지 리포트), 메뉴
 │   ├── devices/          기기 추가, 기기 상세
 │   ├── routines/         루틴 만들기, 편집
 │   ├── diagnosis/        스마트 진단
-│   ├── notifications.tsx, homes.tsx, support.tsx
+│   ├── family/           가족 목록, 가족 상세 (선호 온도)
+│   ├── enroll/           얼굴·목소리 등록 (Node로 바로 전송)
+│   ├── node.tsx          Node 연결 (QR)
+│   ├── floorplan.tsx, apartments.tsx  배치도 편집, 아파트 단지 검색
+│   ├── onboarding.tsx, notifications.tsx, homes.tsx, support.tsx
 │   └── api/              웹 전용 API 프록시
-├── components/           공용 UI, 기기 카드, 슬라이더, 차트, 루틴 편집기, 탭 바
+├── components/           공용 UI, 기기 카드, 슬라이더, 차트, 루틴 편집기, 배치도, 가족·재실 표시
 ├── hooks/use-resource.ts 데이터 로딩, 주기적 새로고침, 낙관적 업데이트
-├── lib/                  API 클라이언트, 저장소, 표시 형식, 타입
+├── lib/                  API 클라이언트, Node 등록 클라이언트(node.ts), 재실 표시(presence.ts), 저장소, 형식, 타입
 ├── providers/            세션(사용자, 집, 기기 카탈로그), 토스트
-└── constants/theme.ts    디자인 토큰
+└── constants/            디자인 토큰, 배치도·World Model 방 연결
 ```
 
 기기 제어 화면은 서버의 기기 카탈로그(`/api/device-types`)로 그립니다. 백엔드 `DeviceType`에 기기를 추가하면 제어 화면과 루틴 편집기에 자동으로 반영되고, 아이콘은 `src/components/icon.tsx`에 추가합니다.
@@ -51,7 +55,7 @@ npx expo lint
 npx tsc --noEmit
 ```
 
-## 배포 전 필요한 작업
+## 앱 스토어 배포 전 남은 일
 
 - 앱 아이콘과 스플래시 이미지 교체 (현재 Expo 기본 이미지)
 - 백엔드에 HTTPS 적용 (릴리스 빌드는 기본적으로 암호화되지 않은 HTTP 연결을 차단합니다)

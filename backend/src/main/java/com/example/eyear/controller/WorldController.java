@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * World Model(효창)과 주고받는 곳. 둘 다 World Model이 먼저 부른다 (집 안 → 서버).
+ * World Model(eyear-worldmodel)과 주고받는 곳. 둘 다 World Model이 먼저 부른다 (집 안 → 서버).
  *   A. GET  /api/world/homes/{homeId}/app-data   앱 설정을 가져감 (계약 2.0 profiles / routines / user_restrictions)
  *   B. POST /api/world/homes/{homeId}/snapshots  집 상태 스냅샷(계약 2.0 WorldSnapshot)을 놓고 감
  *
