@@ -29,12 +29,7 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-// ../frontend 폴더를 정적 리소스로 포함해 서버 하나로 프론트엔드까지 제공한다.
-processResources {
-	from('../frontend') {
-		into 'static'
-	}
-}
+
 
 tasks.named('test') {
 	useJUnitPlatform()

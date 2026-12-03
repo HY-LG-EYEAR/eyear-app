@@ -21,13 +21,13 @@ export const DEFAULT_TEMP = 24;
 
 /** ThinQ 스타일 색 (홈 화면과 같음) */
 export const C = {
-  bg: '#F3F5F9',
+  bg: '#FBF3F6',
   card: '#FFFFFF',
   text: '#111827',
   muted: '#6B7280',
-  line: '#E5E7EB',
-  accent: '#4F5FE8',
-  accentSoft: '#EEF0FD',
+  line: '#EFDDE4',
+  accent: '#A50034',
+  accentSoft: '#FCEEF2',
   ok: '#16A34A',
   okSoft: '#DCFCE7',
   danger: '#DC2626',

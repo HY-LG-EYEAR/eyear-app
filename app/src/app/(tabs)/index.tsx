@@ -19,8 +19,8 @@ const C = {
   text: '#111827',
   muted: '#6B7280',
   line: '#E5E7EB',
-  accent: '#4F5FE8',
-  accentSoft: '#DCDFFB',
+  accent: '#A50034',
+  accentSoft: '#FBE3EA',
 };
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -84,9 +84,9 @@ export default function HomeScreen() {
   return (
     <View style={styles.root}>
       {/* 배경 그라데이션 (스크롤해도 고정) */}
-            {/* ① 바탕: 위 밝은 하늘 → 선명한 하늘 → 연한 하늘 → 청록 */}
+            {/* ① 바탕: 연분홍 → 조금 진한 분홍 → 연분홍 → 거의 흰 분홍 */}
       <LinearGradient
-        colors={['#D0E0F1', '#C9DEF2', '#D5E8F0', '#C8E7E2']}
+        colors={['#F9E1E9', '#F5D3DF', '#F9E4EB', '#FDF1F5']}
         locations={[0, 0.35, 0.7, 1]}
         start={{ x: 0, y: 0 }}
         end={{ x: 0.3, y: 1 }}
@@ -336,7 +336,7 @@ const styles = StyleSheet.create({
 
   // 안내 카드
   infoCard: { flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: C.card, borderRadius: 26, padding: 22 },
-  infoIcon: { width: 56, height: 56, borderRadius: 28, backgroundColor: '#EEF0FD', alignItems: 'center', justifyContent: 'center' },
+  infoIcon: { width: 56, height: 56, borderRadius: 28, backgroundColor: '#FCEEF2', alignItems: 'center', justifyContent: 'center' },
   infoBody: { flex: 1, gap: 14 },
   infoText: { fontSize: 16, lineHeight: 23, color: C.text },
   pill: { alignSelf: 'flex-start', backgroundColor: C.accentSoft, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 18 },

@@ -1,17 +1,17 @@
-/** EYEAR 디자인 토큰. 웹 프론트엔드(frontend/css/app.css)와 같은 값을 쓴다. */
+/** EYEAR 디자인 토큰. 강조색은 LG 로고 계열 진분홍(#a50034), 바탕은 연분홍. */
 import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    background: '#f3f5f7',
+    background: '#fbf3f6',
     surface: '#ffffff',
-    surfaceAlt: '#e9edf0',
+    surfaceAlt: '#f5e8ed',
     text: '#17212b',
     textSecondary: '#566472',
-    line: '#dde3e8',
-    accent: '#0f766e',
+    line: '#efdde4',
+    accent: '#a50034',
     onAccent: '#ffffff',
-    accentSoft: '#d8f0ec',
+    accentSoft: '#fbe3ea',
     warn: '#a15c00',
     warnSoft: '#fbedd5',
     danger: '#b3261e',
@@ -24,9 +24,9 @@ export const Colors = {
     text: '#eef2f5',
     textSecondary: '#a3b0bb',
     line: '#303b44',
-    accent: '#4fc4b6',
-    onAccent: '#06211e',
-    accentSoft: '#173a36',
+    accent: '#ff6f96',
+    onAccent: '#2b0612',
+    accentSoft: '#3a1522',
     warn: '#f0b458',
     warnSoft: '#3b2c14',
     danger: '#f2877f',
